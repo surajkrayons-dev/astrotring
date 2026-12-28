@@ -1,3 +1,4 @@
+import { ensureReportPayment } from "@/lib/reportPayment";
 import { api } from "@/redux/baseApi";
 
 // Saved reports use an owner-scoped ID. Guest matches exist only in this browser.
@@ -17,6 +18,8 @@ function guestSummary(summary) {
 export async function requestReportPdf(type, id, language, { summary, signal } = {}) {
   const guest = type === "marriage-matches" && !id;
   if (!guest && !id) throw new Error("Choose a report first.");
+  await ensureReportPayment(type, id);
+  if (signal?.aborted) throw new Error("PDF request cancelled.");
   for (let attempt = 0; ; attempt++) {
     try {
       const { data } = await api.request({
@@ -35,6 +38,7 @@ export async function requestReportPdf(type, id, language, { summary, signal } =
         await new Promise(resolve => setTimeout(resolve, 3000 + Math.random() * 1000));
         continue;
       }
+      if (status === 402) throw new Error("Payment is required to open this PDF.");
       if (status === 401) throw new Error("Please sign in again to view this PDF.");
       if (status === 409) throw new Error("This language is still being prepared. Please try again shortly.");
       if (status === 429 || status === 503) throw new Error("PDF service is busy. Please try again in a moment.");
