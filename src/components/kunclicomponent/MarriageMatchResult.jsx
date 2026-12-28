@@ -1,3 +1,4 @@
+import ReportPrice from "@/components/kunclicomponent/ReportPrice";
 import { downloadReportPdf, requestReportPdf } from "@/lib/reportPdf";
 import { doshaReading, gunaReading } from "@/lib/marriageMatchResult";
 import { useState } from "react";
@@ -77,6 +78,7 @@ export default function MarriageMatchResult({ summary, saved, save, matchId }) {
 
   return (
     <article className="space-y-4 rounded-3xl border border-amber-200 bg-white p-4 shadow-sm sm:p-6">
+      <ReportPrice slug="marriage-match" />
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xl font-bold tracking-tight text-slate-900">Kundli Milan</h2>

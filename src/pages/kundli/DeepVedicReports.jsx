@@ -1,3 +1,4 @@
+import ReportPrice from "@/components/kunclicomponent/ReportPrice";
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import {
@@ -25,6 +26,7 @@ import {
   fetchAstrology,
 } from "@/lib/personalAstrology";
 import { downloadReportPdf, requestReportPdf } from "@/lib/reportPdf";
+import { ensureReportPayment } from "@/lib/reportPayment";
 
 const colors = [
   "from-amber-50 to-orange-50 border-amber-200",
@@ -136,6 +138,7 @@ export default function DeepVedicReports() {
     setBusy(true);
     setError("");
     try {
+      await ensureReportPayment("deep-vedic-reports", currentReport.id);
       const data = await createAstrology(`deep-vedic-reports/${currentReport.id}/hindi`);
       setReport(data);
       refreshHistory();
@@ -298,6 +301,7 @@ export default function DeepVedicReports() {
                   {error}
                 </p>
               )}
+      <ReportPrice slug="deep-vedic-report" />
               <PdfLanguageSwitch disabled={pdfBusy || busy} value={language} onChange={(value) => { setLanguage(value); if (value === "en") setPendingHindi(false); }} />
               <div className="flex flex-wrap gap-2">
                 {currentReport?.status === "ready" && language === "hi" && !currentReport.content_hi && currentReport.hindi_status === "processing" ? (

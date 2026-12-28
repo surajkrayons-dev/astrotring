@@ -1,3 +1,4 @@
+import ReportPrice from "@/components/kunclicomponent/ReportPrice";
 import { requestReportPdf } from "@/lib/reportPdf";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -178,6 +179,7 @@ function ForecastPdf({ report, openRequest }) {
 
   return (
     <div>
+      <ReportPrice slug="personalized-yearly-forecast" />
       <div className="flex flex-wrap gap-3">
         <Button
           ref={viewButton}
